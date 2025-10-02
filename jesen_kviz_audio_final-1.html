@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<title>Kviz o Jeseni</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+  button { display: block; margin: 10px auto; padding: 10px 20px; font-size: 18px; }
+  .correct { color: green; font-weight: bold; }
+  .wrong { color: red; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Kviz o Jeseni</h1>
+<div id="quiz"></div>
+<p id="feedback"></p>
+<audio id="applause" src="https://www.soundjay.com/human/applause-01.mp3"></audio>
+<audio id="buzz" src="https://www.soundjay.com/button/button-10.mp3"></audio>
+<script>
+const questions = [
+    {pitanje: "Jesenji plodovi su:", odgovori: [{text: "Lešnik", correct: true}, {text: "Breskva", correct: false}, {text: "Kajsija", correct: false}, {text: "Pasulj", correct: true}], audio: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Question_audio_example.mp3"},
+    {pitanje: "Boje lišća u jesen su:", odgovori: [{text: "Zelena", correct: false}, {text: "Crvena", correct: true}, {text: "Žuta", correct: true}, {text: "Plava", correct: false}], audio: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Question_audio_example.mp3"},
+    {pitanje: "Šta jedu ptice u jesen?", odgovori: [{text: "Semena", correct: true}, {text: "Mleko", correct: false}, {text: "Bobice", correct: true}, {text: "Hleb", correct: false}], audio: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Question_audio_example.mp3"},
+    {pitanje: "Koje aktivnosti su tipične za jesen?", odgovori: [{text: "Skupljanje lišća", correct: true}, {text: "Plivanje", correct: false}, {text: "Branje jabuka", correct: true}, {text: "Sneg", correct: false}], audio: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Question_audio_example.mp3"},
+    {pitanje: "Koje životinje pripremaju hranu za zimu?", odgovori: [{text: "Veverice", correct: true}, {text: "Ribe", correct: false}, {text: "Pčele", correct: true}, {text: "Mačke", correct: false}], audio: "https://upload.wikimedia.org/wikipedia/commons/1/1f/Question_audio_example.mp3"}
+];
+
+let currentQuestion = 0;
+
+function loadQuestion() {
+    const quizDiv = document.getElementById('quiz');
+    quizDiv.innerHTML = '';
+    document.getElementById('feedback').innerHTML = '';
+
+    if(currentQuestion >= questions.length) {
+        quizDiv.innerHTML = '<h2>Bravo! Završili ste kviz 🎉</h2>';
+        return;
+    }
+
+    const q = questions[currentQuestion];
+    const audioElem = document.createElement('audio');
+    audioElem.src = q.audio;
+    audioElem.autoplay = true;
+    quizDiv.appendChild(audioElem);
+
+    const pElem = document.createElement('p');
+    pElem.textContent = q.pitanje;
+    quizDiv.appendChild(pElem);
+
+    q.odgovori.forEach(ans => {
+        const btn = document.createElement('button');
+        btn.textContent = ans.text;
+        btn.onclick = () => checkAnswer(ans.correct);
+        quizDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(isCorrect) {
+    const feedback = document.getElementById('feedback');
+    if(isCorrect) {
+        feedback.innerHTML = '✔ Tačno!';
+        feedback.className = 'correct';
+        document.getElementById('applause').play();
+    } else {
+        feedback.innerHTML = '✘ Netačno!';
+        feedback.className = 'wrong';
+        document.getElementById('buzz').play();
+    }
+    currentQuestion++;
+    setTimeout(loadQuestion, 1500);
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
